@@ -111,6 +111,7 @@ Admin has overall control of the LMS.
 - Admin-only semester correction and promotion for students.
 - Marks and attendance oversight.
 - Announcements with attachments.
+- New-user alerts: whenever a new user of any role (student, faculty, placement or admin) registers and logs in, a "New user logged in" card appears on the admin dashboard with their full details. It stays until the admin clicks the tick to mark it seen, and that choice is saved in the database.
 
 ### Placements
 - Placement status tracking and toggling.
@@ -198,6 +199,18 @@ CSE-AIML---LMS-APP/
 |-- vite.config.js    Vite and PWA configuration
 |-- eslint.config.js
 |-- package.json
+```
+
+---
+
+### One-time database setup for new-user alerts
+
+Run this once in the Supabase SQL editor. Existing users are marked as seen, so only new registrations trigger alerts:
+
+```sql
+alter table profiles add column if not exists admin_acknowledged boolean;
+update profiles set admin_acknowledged = true where admin_acknowledged is null;
+alter table profiles alter column admin_acknowledged set default false;
 ```
 
 ---
