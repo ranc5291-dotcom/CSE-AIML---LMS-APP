@@ -17,6 +17,7 @@ import {
   buildAttendanceTemplate, labelKey,
 } from "../utils/attendanceImport";
 import { sendNotification } from "../utils/api";
+import NewUsersPanel from "../components/NewUsersPanel";
 
 const TABS = ["Overview", "Student Management", "Student Records", "Marks & Attendance", "Faculty", "Placement & Admin", "Roles & Access", "Complaints", "Events", "Announcements", "Notice Board", "Gallery"];
 const ALL_ROLES = ["student", "faculty", "admin", "placement"];
@@ -1383,6 +1384,19 @@ export default function AdminDashboard() {
                   📥 Export Records to Excel
                 </button>
               </div>
+              <NewUsersPanel
+  users={allUsers}
+  loginLog={loginLog}
+  adminId={user?.id}
+  onOpenStudent={(s) => {
+    setSearchStudent(s.name || "");
+    setFilterStatus("All");
+    setFilterEntry("All");
+    setFilterYear("All");
+    setFilterSem("All");
+    setActiveTab("Student Management");
+  }}
+/>
 
               {/* Stats */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
