@@ -201,19 +201,7 @@ CSE-AIML---LMS-APP/
 |-- package.json
 ```
 
----
 
-### One-time database setup for new-user alerts
-
-Run this once in the Supabase SQL editor. Existing users are marked as seen, so only new registrations trigger alerts:
-
-```sql
-alter table profiles add column if not exists admin_acknowledged boolean;
-update profiles set admin_acknowledged = true where admin_acknowledged is null;
-alter table profiles alter column admin_acknowledged set default false;
-```
-
----
 
 ## 8. Getting Started
 
